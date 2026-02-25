@@ -2,7 +2,7 @@ from flask import Blueprint, jsonify
 
 main_bp = Blueprint('main_bp', __name__)
 
-#Requisitos Funcionais (RE)
+#Requisitos Funcionais (RF)
 
 #RF: O sistema deve permitir que um usuário se autentique para obter um token
 @main_bp.route('/login', methods=['POST'])
