@@ -1,0 +1,51 @@
+1. Criando a Estrutura de Pastas
+No seu terminal, execute os seguintes comandos a partir da pasta onde deseja criar o projeto:
+
+mkdir stylesync_project
+cd stylesync_project
+mkdir -p app/routes app/static app/templates
+
+
+Por quê? O -p no comando mkdir garante que ele crie os diretórios pais (app) caso ainda não existam.
+
+2. Criando os Arquivos Iniciais
+Ainda no terminal, na pasta stylesync_project, crie os arquivos Python vazios:
+
+touch config.py run.py app/__init__.py app/routes/main.py
+
+
+3. Adicionando o Conteúdo aos Arquivos
+Agora, adicione o conteúdo que vimos na aula a cada um dos arquivos criados. Esta estrutura utiliza os padrões Application Factory e Blueprints para garantir que nosso projeto seja modular e testável.
+
+Arquivo config.py:
+import os
+class Config:
+    SECRET_KEY = os.environ.get('SECRET_KEY') or 'uma-chave-secreta-bem-dificil'
+
+
+Arquivo app/__init__.py:
+from flask import Flask
+def create_app():
+    app = Flask(__name__)
+    app.config.from_object('config.Config')
+    from .routes.main import main_bp
+    app.register_blueprint(main_bp)
+    return app
+
+
+Arquivo app/routes/main.py:
+from flask import Blueprint, jsonify
+main_bp = Blueprint('main_bp', __name__)
+@main_bp.route('/')
+def index():
+    return jsonify({"message": "Bem-vindo à API da StyleSync!"})
+
+
+Arquivo run.py:
+from app import create_app
+app = create_app()
+if __name__ == '__main__':
+    app.run(debug=True)
+
+
+Pronto! Com essa estrutura, nosso projeto está pronto para crescer de forma limpa e organizada.
